@@ -1,0 +1,1 @@
+include CHANGELOG.md main.py requirements.txt run.sh test_player.py

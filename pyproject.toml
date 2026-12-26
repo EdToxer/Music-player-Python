@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edtoxer-player"
+description = "Local MP3 player with a five-band equalizer and playlists"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version", "dependencies"]
+
+[project.urls]
+Repository = "https://github.com/EdToxer/Music-player-Python"
+Issues = "https://github.com/EdToxer/Music-player-Python/issues"
+
+[project.gui-scripts]
+edtoxer-player = "edtoxer_player.__main__:main"
+
+[tool.setuptools]
+packages = ["edtoxer_player"]
+
+[tool.setuptools.dynamic]
+version = {attr = "edtoxer_player.__version__"}
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+edtoxer_player = ["*.svg"]

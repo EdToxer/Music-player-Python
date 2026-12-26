@@ -1,0 +1,33 @@
+name: Release checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fedora:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build source distribution and wheel
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install build
+          .venv/bin/python -m build
+          cp test_player.py .github/test-wheel.sh dist/
+      - name: Check the installed wheel on Fedora 45
+        run: |
+          docker run --rm -v "$PWD/dist:/release:ro" registry.fedoraproject.org/fedora:45 sh -ec '
+            dnf -y --setopt=install_weak_deps=False install python3 python3-pip desktop-file-utils \
+              libglvnd-glx libglvnd-egl libxkbcommon fontconfig dejavu-sans-fonts libatomic dbus-libs glib2
+            python3 -m venv /tmp/player
+            PATH="/tmp/player/bin:$PATH" sh /release/test-wheel.sh
+          '

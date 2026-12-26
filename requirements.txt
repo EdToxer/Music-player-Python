@@ -1,0 +1,4 @@
+PySide6-Essentials>=6.10,<7
+miniaudio>=1.61,<2
+numpy>=1.26,<3
+mutagen>=1.47,<2
