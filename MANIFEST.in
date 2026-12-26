@@ -1,1 +1,2 @@
 include CHANGELOG.md main.py requirements.txt run.sh test_player.py
+recursive-include packaging/fedora *.sh *.spec *.desktop *.md

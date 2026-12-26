@@ -4,12 +4,12 @@ from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (QHBoxLayout, QLabel, QPushButton, QSizePolicy,
                                QSlider, QVBoxLayout, QWidget)
 
+from . import LOGO_PATH
 from .artwork import palette, sunset
 
 PATHS = {
     "settings": "M3 6H8 M12 6H21 M3 12H14 M18 12H21 M3 18H6 M10 18H21 M8 4H12V8H8Z M14 10H18V14H14Z M6 16H10V20H6Z",
     "library": "M3 4v16 M8 4v16 M13 4v16 M17 5l4 14",
-    "wave": "M2 10v4 M7 5v14 M12 2v20 M17 7v10 M22 9v6",
     "folder": "M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z M3 10H21",
     "play": "M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z",
     "pause": "M6 4H10V20H6Z M14 4H18V20H14Z",
@@ -122,6 +122,7 @@ class PlayerUI:
         header = QHBoxLayout()
         layout.addLayout(header)
         self.mark = QLabel()
+        self.mark.setPixmap(QIcon(str(LOGO_PATH)).pixmap(QSize(32, 32), window.devicePixelRatioF()))
         header.addWidget(self.mark)
         header.addSpacing(10)
         header.addWidget(QLabel("NOW PLAYING", objectName="heading"))
@@ -196,7 +197,6 @@ class PlayerUI:
         top, self.accent = palette(image) if self.dynamic else ('#492d51', '#ffb18e')
         self.sleeve.image = sunset() if image.isNull() else image
         self.sleeve.update()
-        self.mark.setPixmap(icon("wave", self.accent).pixmap(22, 22))
         self.refresh_modes()
         self.root.setStyleSheet("""
             QWidget#player {background: qlineargradient(x1:0,y1:0,x2:0,y2:1,

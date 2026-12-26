@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import sys
 
-from . import __version__
+from . import LOGO_PATH, __version__
 
 
 def desktop(remove=False):
@@ -18,13 +18,12 @@ def desktop(remove=False):
     for char in ('\\', '"', '$', '`'):
         python = python.replace(char, '\\' + char)
     python = python.replace('%', '%%').replace('\\', '\\\\')
-    icon = Path(__file__).with_name("player.svg").resolve()
     target.write_text(f"""[Desktop Entry]
 Type=Application
 Name=Music Player
 Comment=Play local MP3 files and playlists
 Exec="{python}" -m edtoxer_player
-Icon={icon}
+Icon={LOGO_PATH}
 Terminal=false
 Categories=AudioVideo;Audio;Player;
 """, encoding="utf-8")

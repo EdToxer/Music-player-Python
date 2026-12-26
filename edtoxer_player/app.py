@@ -5,10 +5,10 @@ import miniaudio as ma
 from mutagen import MutagenError
 from mutagen.mp3 import MP3
 from PySide6.QtCore import QSettings, QStandardPaths, QTimer
-from PySide6.QtGui import QImage, QShortcut
+from PySide6.QtGui import QIcon, QImage, QShortcut
 from PySide6.QtWidgets import QApplication, QFileDialog, QMainWindow
 
-from . import __version__
+from . import LOGO_PATH, __version__
 from .audio import Audio
 from .preferences import Preferences
 from .playlist import Playlist, discover
@@ -256,7 +256,7 @@ def run():
     app = QApplication(sys.argv)
     app.setApplicationVersion(__version__)
     app.setDesktopFileName("io.github.EdToxer.MusicPlayer")
-    app.setWindowIcon(icon("wave", "#ffb18e"))
+    app.setWindowIcon(QIcon(str(LOGO_PATH)))
     window = MainWindow()
     window.show()
     return app.exec()

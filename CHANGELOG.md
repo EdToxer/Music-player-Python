@@ -9,7 +9,8 @@ This is the first packaged release candidate for the desktop player.
 - View track tags and album art in a compact window. The default landscape appears when artwork is missing.
 - Stream audio with miniaudio, seek during playback or pause, and adjust five EQ bands in real time.
 - Save sound and appearance settings, including automatic advance and artwork colors.
-- Install a Python wheel with a desktop launcher. Use `edtoxer-player --version` to check the installed build.
+- Use the new sunset logo in the player and desktop launcher.
+- Install the Fedora 45 RPM or a Python wheel with a desktop launcher. Use `edtoxer-player --version` to check the installed build.
 
 ### Upgrading from a checkout
 

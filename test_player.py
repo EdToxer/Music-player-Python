@@ -36,6 +36,21 @@ class PlayerTests(unittest.TestCase):
             (self.folder / name).write_bytes((bytes.fromhex("fffb9000") + bytes(413)) * 80)
         self.window.open_folder(self.folder)
 
+    def test_logo_survives_theme_changes(self):
+        from PySide6.QtGui import QIcon, QImage
+        from edtoxer_player import LOGO_PATH
+
+        logo = self.ui.mark.pixmap()
+        self.assertFalse(logo.isNull())
+        expected = QIcon(str(LOGO_PATH)).pixmap(
+            logo.deviceIndependentSize().toSize(), logo.devicePixelRatio()
+        )
+        self.assertEqual(logo.toImage(), expected.toImage())
+        cover = QImage(32, 32, QImage.Format.Format_RGB32)
+        cover.fill(0xff00ff00)
+        self.window.set_cover(cover)
+        self.assertEqual(self.ui.mark.pixmap().toImage(), logo.toImage())
+
     def test_empty_and_missing(self):
         self.assertFalse(self.ui.push_Play_Stop.isEnabled())
         self.window.open_folder(self.folder / "missing")

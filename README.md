@@ -1,3 +1,5 @@
+<img src="edtoxer_player/player.svg" alt="" width="88" height="88">
+
 # Music Player
 
 A lightweight desktop player for local MP3 files. Built with PySide6,
@@ -6,30 +8,37 @@ miniaudio for streaming, NumPy for equalization and Mutagen for metadata.
 **1.0.0rc1** is a test build for Linux desktops. See the [changes and remaining checks](CHANGELOG.md).
 The player works with local MP3 files. It does not need a streaming service or account.
 
-## Install on Fedora Workstation
+## Install on Fedora 45 (x86_64)
 
-Use Python 3.10 or later and pip. From a checkout, install the project into
-a dedicated virtual environment and add the launcher to your applications menu.
+With the test RPM in your current directory, run this single command.
+
+```sh
+sudo dnf install ./edtoxer-player-1.0.0~rc1-2.fc45.x86_64.rpm
+```
+
+Open **Music Player** from the applications menu. DNF installs the runtime
+dependencies. No manual Python setup or launcher registration is necessary.
+To uninstall, run `sudo dnf remove edtoxer-player`.
+
+The RPM is an unsigned local test build. It targets Fedora 45 on x86_64.
+See [Build the RPM](packaging/fedora/README.md) to create it from this checkout.
+Interactive testing on Fedora Workstation is still pending.
+
+## Optional wheel installation on Linux
+
+For a per-user installation without the RPM, run these commands one line at
+a time from the directory containing the wheel. The launcher uses the
+virtual environment, so keep it in place.
 
 ```sh
 venv="$HOME/.local/share/edtoxer-player/venv"
 python3 -m venv "$venv"
-"$venv/bin/python" -m pip install .
+"$venv/bin/python" -m pip install ./edtoxer_player-1.0.0rc1-py3-none-any.whl
 "$venv/bin/edtoxer-player" --install-desktop
-"$venv/bin/edtoxer-player" --version
-"$venv/bin/edtoxer-player"
 ```
 
-If you have the built wheel, replace the `pip install .` portion with
-`pip install ./edtoxer_player-1.0.0rc1-py3-none-any.whl` in the download directory.
-The first installation downloads dependencies.
-
-Look for **Music Player** in the application menu. Keep the environment in
-place because the launcher refers to its Python executable and icon. Use
-`"$venv/bin/edtoxer-player" --remove-desktop` before uninstalling.
-
-The test environments are Ubuntu on WSLg with PulseAudio and a headless
-Fedora 45 container. Interactive testing on Fedora Workstation is still pending.
+If switching from this installation to the RPM, remove the old user
+launcher with `"$venv/bin/edtoxer-player" --remove-desktop` first.
 
 ## Run from the source checkout
 
